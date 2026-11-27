@@ -1,0 +1,10 @@
+# Daftar Tugas Implementasi — RevoTask
+
+1. **Setup Pedoman & Spesifikasi:** Membuat folder `/guidelines` (`frontend.md`, `backend.md`, `database.md`) dan `/specs` (`requirements.md`, `design.md`, `tasks.md`, `CHANGELOG.md`).
+2. **Backend Auth & Users (`app/blueprints/auth/`, `app/blueprints/users/`):** Implementasi `routes.py`, `service.py`, `schema.py` untuk registrasi ter-hash, login JWT, `GET /api/users/me` (tanpa password), dan `PATCH /api/users/me` (nama & email).
+3. **Backend Boards & Columns (`app/blueprints/boards/`, `app/blueprints/columns/`):** Implementasi CRUD papan, detail papan berkolom/berkartu, CRUD kolom, dan `PATCH /api/boards/<id>/columns/reorder` berbasis `FLOAT`.
+4. **Backend Cards (`app/blueprints/cards/`):** Implementasi model `Card` (UUID, `created_at`, `updated_at`, `deleted_at`, `order` Float), migrasi `flask db upgrade`, CRUD kartu, dan `PATCH /api/cards/<id>/position` dengan `CardPositionSchema`.
+5. **Backend Comments, Notifications, & Analytics:** Implementasi `app/blueprints/comments/`, `app/blueprints/notifications/` (paginasi `page` & `per_page`, tandai dibaca), dan `app/blueprints/analytics/` (agregasi SQLAlchemy).
+6. **Frontend Komponen Bersama & API Client:** Membuat `BaseButton`, `BaseBadge`, `BaseModal`, `lib/errors.ts`, `lib/toast.ts`, `lib/apiClient.ts`, dan `hooks/useErrorHandler.ts`.
+7. **Frontend Halaman, Modal, Drag-and-Drop, & Notifikasi:** Membangun `/register`, `/login`, `/`, `/boards/[id]`, `/my-tasks`, `/profile`, `CardDetailModal.tsx`, `CommentList.tsx`, `hooks/useDragAndDrop.ts`, `hooks/useNotifications.ts`, dan `NotificationBell.tsx`.
+8. **Pengujian & Deployment:** Menjalankan `pytest -v`, `npm test`, dan Playwright E2E terhadap URL produksi; men-deploy backend ke Railway dan frontend ke Vercel; melengkapi dokumentasi dan bukti screenshot.
